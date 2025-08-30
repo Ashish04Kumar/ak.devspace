@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Orbitron:wght@400;700&family=Press+Start+2P&family=Space+Mono&family=Playfair+Display&display=swap');
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  font-family: 'Inter', sans-serif;
+}
+
+[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+[data-theme="retro"] {
+  --background: #fdf6e3;
+  --foreground: #333333;
+  font-family: 'Playfair Display', serif; /* Updated font */
+}
+
+[data-theme="futuristic"] {
+  --background: #0f0f1f;
+  --foreground: #00ffcc;
+  font-family: 'Space Mono', monospace; /* Updated font */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
