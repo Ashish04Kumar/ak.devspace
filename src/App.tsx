@@ -1,60 +1,44 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Blog from "./pages/Blog";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
+import Resume from "./pages/Resume";
+import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
 
 function App() {
-  const [theme, setTheme] = useState("normal");
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
-
   return (
-    <div className="App min-h-screen flex flex-col">
-      {/* Navbar */}
-      <header className="flex justify-between items-center px-6 py-4 shadow-md">
-        <h1 className="text-2xl font-bold">My Portfolio</h1>
-
-        <div className="space-x-2">
-          <button
-            onClick={() => setTheme("normal")}
-            className="px-3 py-1 rounded-md border"
-          >
-            Normal
-          </button>
-          <button
-            onClick={() => setTheme("dark")}
-            className="px-3 py-1 rounded-md border"
-          >
-            Dark
-          </button>
-          <button
-            onClick={() => setTheme("retro")}
-            className="px-3 py-1 rounded-md border"
-          >
-            Retro
-          </button>
-          <button
-            onClick={() => setTheme("futuristic")}
-            className="px-3 py-1 rounded-md border"
-          >
-            Futuristic
-          </button>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <main className="flex-grow flex flex-col justify-center items-center text-center px-4">
-        <h2 className="text-4xl font-bold mb-4">Welcome to My Website 🚀</h2>
-        <p className="max-w-xl">
-          This is a simple homepage example. Switch between themes to see fonts
-          and colors change instantly!
-        </p>
-      </main>
-
-      {/* Footer */}
-      <footer className="py-4 text-center border-t">
-        <p>© {new Date().getFullYear()} My Portfolio. All rights reserved.</p>
-      </footer>
+    <div>
+      <Navbar />
+      <Router>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <div className="flex flex-col justify-center items-center text-center px-4 py-16">
+                <h2 className="text-4xl font-bold mb-4">
+                  Welcome to My Website 🚀
+                </h2>
+                <p className="max-w-xl">
+                  This is a simple homepage example. Switch between themes to
+                  see fonts and colors change instantly!
+                </p>
+              </div>
+            }
+          />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/resume" element={<Resume />} />
+        </Routes>
+      </Router>
+      <Footer />
     </div>
   );
 }
